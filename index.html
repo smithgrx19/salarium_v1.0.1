@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Salarium MVP</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    </head>
+    
+<body>
+    <div id="login-screen">
+        <h2>Welcome to Salarium</h2>
+        <input type="text" id="username" placeholder="Username" />
+        <select id="role">
+            <option value="admin">Admin</option>
+            <option value="payroll">Payroll Officer</option>
+            <option value="viewer">Viewer</option>
+        </select>
+        <button onclick="login()">Login</button>
+    </div>
+
+    <div id="dashboard" style="display:none;">
+        <h2>Dashboard</h2>
+        <p id="welcome-msg"></p>
+        <div class="summary">
+            <div>Total Employees: <span id="total-employees">0</span></div>
+            <div>Payroll This Month: R<span id="total-payroll">0.00</span></div>
+        </div>
+        <button onclick="showEmployeeManagement()">Manage Employees</button>
+        <button onclick="showPayroll()">Payroll Input</button>
+        <button onclick="showReports()">View Reports</button>
+    </div>
+
+    <script src="js/app.js"></script>
+
+    <div id="employee-screen" class="hidden">
+        <h3>Employee Management</h3>
+        
+    <form id="emp-form">
+        <input type="text" id="emp-name" placeholder="Full Name">
+        <input type="text" id="emp-id" placeholder="Employee ID">
+        <input type="text" id="emp-dept" placeholder="Department">
+        <input type="number" id="emp-salary" placeholder="Monthly Salary">
+        <button type="button" onclick="addEmployee()">Add Employee</button>
+    </form>
+    <table style="width:100%; margin-top:20px;">
+        <thead><tr><th>Name</th><th>ID</th><th>Dept</th><th>Salary</th><th>Action</th></tr></thead>
+        <tbody id="emp-table-body"></tbody>
+    </table>
+    
+        <button onclick="goBackToDashboard()">Back to Dashboard</button>
+    </div>
+
+    <div id="payroll-screen" class="hidden">
+        <h3>Payroll Input</h3>
+        
+    <div>
+        <select id="payroll-employee"></select>
+        <input type="number" id="payroll-bonus" placeholder="Bonus">
+        <input type="number" id="payroll-deduct" placeholder="Deduction">
+        <button onclick="calculatePayroll()">Calculate Net Pay</button>
+        
+    <p id="payroll-result" style="margin-top: 10px;"></p>
+    <button onclick="generatePayslipPDF()">Export Payslip as PDF</button>
+    
+    </div>
+    
+        <button onclick="goBackToDashboard()">Back to Dashboard</button>
+    </div>
+
+    <div id="report-screen" class="hidden">
+        <h3>Reports</h3>
+        
+    <canvas id="salaryChart" width="400" height="200"></canvas>
+    
+        <button onclick="goBackToDashboard()">Back to Dashboard</button>
+    </div>
+</body>
+
+</html>
